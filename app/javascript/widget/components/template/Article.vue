@@ -1,6 +1,7 @@
 <script>
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import FluentIcon from 'shared/components/FluentIcon/Index.vue';
+import { IFrameHelper } from '../../helpers/utils';
 
 export default {
   components: {
@@ -15,6 +16,15 @@ export default {
   setup() {
     const { truncateMessage } = useMessageFormatter();
     return { truncateMessage };
+  },
+  methods: {
+    onClick(link) {
+      IFrameHelper.sendMessage({
+        event: 'onEvent',
+        eventIdentifier: 'chatwoot:navigate-to',
+        data: { link },
+      });
+    },
   },
 };
 </script>
@@ -31,10 +41,9 @@ export default {
       class="border-b border-solid border-n-weak text-sm py-2 px-0 last:border-b-0"
     >
       <a
-        :href="item.link"
-        target="_blank"
         rel="noopener noreferrer nofollow"
-        class="text-n-slate-12 no-underline"
+        class="text-n-slate-12 no-underline cursor-pointer"
+        @click="onClick(item.link)"
       >
         <span class="flex items-center text-n-slate-12 font-medium">
           <FluentIcon icon="link" class="ltr:mr-1 rtl:ml-1 text-n-slate-12" />

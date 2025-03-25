@@ -32,6 +32,14 @@ export default {
             data: { payload: this.action.payload },
           });
         }
+        return;
+      }
+      if (this.action.uri) {
+        IFrameHelper.sendMessage({
+          event: 'onEvent',
+          eventIdentifier: 'chatwoot:navigate-to',
+          data: { link: this.action.uri },
+        });
       }
     },
   },
@@ -43,14 +51,13 @@ export default {
     v-if="isLink"
     :key="action.uri"
     class="action-button button"
-    :href="action.uri"
     :style="{
       background: widgetColor,
       borderColor: widgetColor,
       // color: textColor,
     }"
-    target="_blank"
     rel="noopener nofollow noreferrer"
+    @click="onClick"
   >
     {{ action.text }}
   </a>
